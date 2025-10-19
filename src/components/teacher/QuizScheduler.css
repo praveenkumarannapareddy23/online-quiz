@@ -1,0 +1,166 @@
+/* TeacherDashboard.css or QuizScheduler.css */
+
+.quiz-scheduler {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.quiz-scheduler h3 {
+    color: #333;
+    border-bottom: 2px solid #5cb85c;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* --- Message Styling --- */
+.message {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #5cb85c;
+    text-align: center;
+}
+
+.message:not(:contains("✅")):not(:contains("⚠️")) {
+    background-color: #d9534f;
+}
+
+/* * --- Scheduler Form Layout ---
+* Create a 4-column grid: 
+* Col 1: Label (L1), Col 2: Input/Select (I1)
+* Col 3: Label (L2), Col 4: Input/Select (I2) 
+*/
+.quiz-scheduler .scheduler-form-grid {
+    display: grid;
+    /* Defines 4 columns: two sets of (Label width, Input width) */
+    grid-template-columns: 100px 1fr 100px 1fr; 
+    gap: 15px 20px;
+    align-items: center;
+}
+
+/* --- Default Layout for Labels and Inputs (Spanning two columns) --- */
+.quiz-scheduler label {
+    font-weight: 600;
+    color: #555;
+    text-align: right;
+    padding-right: 10px;
+}
+
+.quiz-scheduler select,
+.quiz-scheduler input[type="datetime-local"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* --- Specific Grid Positioning --- */
+
+/* Quiz, Branch, Semester elements occupy the first two columns (L1, I1) */
+.quiz-scheduler .schedule-group-left > label:nth-child(odd),
+.quiz-scheduler .schedule-group-left > select:nth-child(even) {
+    grid-column: 1 / span 2; /* Ensures they span only the left half (L1 + I1) */
+}
+
+/* 1. SECTIONS: Span its label across L2 and its input across I2 */
+.quiz-scheduler label:has(+ select[multiple]) {
+    grid-column: 3 / 4; /* Label in Col 3 (L2) */
+    text-align: left; /* Adjust alignment for the side label */
+}
+.quiz-scheduler select[multiple] {
+    grid-column: 4 / 5; /* Input in Col 4 (I2) */
+    height: 120px; /* Provide enough height to show multiple options */
+}
+
+/* 2. START/END TIME: Use the remaining space in the second half of the grid */
+.quiz-scheduler label:nth-child(7), /* Start Time Label */
+.quiz-scheduler label:nth-child(9) { /* End Time Label */
+    grid-column: 3 / 4; /* Label in Col 3 (L2) */
+    text-align: right;
+}
+
+.quiz-scheduler input:nth-child(8), /* Start Time Input */
+.quiz-scheduler input:nth-child(10) { /* End Time Input */
+    grid-column: 4 / 5; /* Input in Col 4 (I2) */
+}
+
+
+/* --- Schedule Button --- */
+.save-btn {
+    /* Span all four columns */
+    grid-column: 1 / -1; 
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.save-btn:hover {
+    background-color: #45a049;
+}
+
+/* --- Existing Schedules Section --- */
+.schedule-list {
+    grid-column: 1 / -1; 
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+
+.schedule-list h4 {
+    color: #4CAF50;
+    margin-bottom: 15px;
+}
+
+.schedule-card {
+    background-color: #f9f9f9;
+    padding: 10px 15px;
+    border: 1px solid #eee;
+    border-left: 5px solid #5cb85c;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.schedule-card p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Media Query for smaller screens (e.g., phones) */
+@media (max-width: 600px) {
+    .quiz-scheduler .scheduler-form-grid {
+        grid-template-columns: 1fr; /* Stack all elements in a single column */
+    }
+
+    .quiz-scheduler label {
+        text-align: left;
+        padding-right: 0;
+        grid-column: 1 / 2 !important; /* Force all labels to span full width */
+    }
+
+    .quiz-scheduler select,
+    .quiz-scheduler input {
+         grid-column: 1 / 2 !important; /* Force all inputs to span full width */
+    }
+    
+    .save-btn,
+    .schedule-list {
+        grid-column: 1 / 2;
+    }
+}

@@ -1,0 +1,70 @@
+.upcoming-quizzes {
+  margin-top: 30px;
+  background: #f9fafe;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.upcoming-quizzes h3 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.quiz-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.quiz-table th {
+  background-color: #1e2a78;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.quiz-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e6e6e6;
+  font-size: 14px;
+}
+
+.status-badge {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+.status-badge.green { background: #e6f7e6; color: #007f00; }
+.status-badge.red { background: #fde7e7; color: #d11a2a; }
+.status-badge.orange { background: #fff2e0; color: #ff8c00; }
+
+.start-btn, .view-btn, .expired-btn {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.start-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.view-btn {
+  background-color: #6c63ff;
+  color: white;
+}
+
+.expired-btn {
+  background-color: #ccc;
+  color: white;
+  cursor: not-allowed;
+}

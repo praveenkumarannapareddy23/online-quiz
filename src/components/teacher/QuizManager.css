@@ -1,0 +1,222 @@
+/* Main container */
+.quiz-manager {
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-manager h3 {
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 10px;
+}
+
+/* Message banner */
+.message {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  background-color: #d4edda;
+  color: #155724;
+  text-align: center;
+}
+
+/* ==============================
+   QUIZ CARD VIEW
+=================================*/
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.quiz-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quiz-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.quiz-header h4 {
+  color: #28a745;
+  margin: 0;
+}
+
+.quiz-header p {
+  flex: 1;
+  color: #555;
+  margin-top: 5px;
+}
+
+.quiz-header button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.quiz-header button:hover {
+  background-color: #c82333;
+}
+
+/* ==============================
+   SCHEDULE TABLE INSIDE QUIZ CARD
+=================================*/
+.quiz-schedules {
+  margin-top: 10px;
+}
+
+.quiz-schedules h5 {
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.schedule-table th {
+  background-color: #e9ecef;
+  color: #333;
+  font-weight: 600;
+}
+
+.schedule-table td {
+  color: #555;
+}
+
+.no-schedule {
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* ==============================
+   QUESTION COUNT
+=================================*/
+.quiz-questions-info {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 4px solid #28a745;
+}
+
+/* ==============================
+   STATUS COLORS FOR SCHEDULES
+=================================*/
+.schedule-table tbody tr.upcoming {
+  background-color: #fff3cd;
+}
+
+.schedule-table tbody tr.ongoing {
+  background-color: #d1ecf1;
+}
+
+.schedule-table tbody tr.completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+/* ==============================
+   DELETE & VIEW BUTTONS
+=================================*/
+.view-btn,
+.delete-btn {
+  padding: 5px 10px;
+  margin: 0 2px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.view-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.view-btn:hover {
+  background-color: #0056b3;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+/* ==============================
+   RESPONSIVE
+=================================*/
+@media (max-width: 768px) {
+  .quiz-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .schedule-table th,
+  .schedule-table td {
+    padding: 6px;
+    font-size: 13px;
+  }
+}
+.delete-btn.disabled {
+  background-color: #6c757d !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.delete-schedule-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.delete-schedule-btn:hover {
+  background-color: #c82333;
+}
